@@ -34,6 +34,10 @@
       title: "Planos e Investimentos — HOSHI",
       desc: "Planos Start, Essential, Professional e Enterprise, além de planos de continuidade e manutenção."
     },
+    ofertas: {
+      title: "Ofertas Especiais Dezembro 2026 — HOSHI Legal Tech",
+      desc: "Sites institucionais a partir de R$ 350,00, landing pages, infraestrutura anual e soluções digitais até 31/12/2026."
+    },
     servicos: {
       title: "Serviços e Catálogo — HOSHI",
       desc: "Criação de sites, landing pages, sistemas, automações, IA, SEO e catálogo de serviços avulsos."
@@ -176,6 +180,9 @@
     switch (route) {
       case "planos":
         html = C.renderPlans();
+        break;
+      case "ofertas":
+        html = C.renderOffers();
         break;
       case "servicos":
         html = C.renderServices(state.serviceId, state.catalogCatId);
@@ -346,10 +353,62 @@
     });
   }
 
+  let countdownTimer = null;
+
+  function initOffersCountdown() {
+    if (countdownTimer) {
+      clearInterval(countdownTimer);
+      countdownTimer = null;
+    }
+
+    const gridEl = document.getElementById("ofertas-countdown");
+    const endedEl = document.getElementById("ofertas-ended");
+    if (!gridEl) return;
+
+    const endIso = gridEl.getAttribute("data-end-iso") || "2026-12-31T23:59:59-03:00";
+    const targetMs = Date.parse(endIso);
+    const daysEl = gridEl.querySelector('[data-cd="days"]');
+    const hoursEl = gridEl.querySelector('[data-cd="hours"]');
+    const minsEl = gridEl.querySelector('[data-cd="minutes"]');
+    const secsEl = gridEl.querySelector('[data-cd="seconds"]');
+
+    const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
+
+    function update() {
+      const diff = targetMs - Date.now();
+      if (!Number.isFinite(targetMs) || diff <= 0) {
+        gridEl.hidden = true;
+        if (endedEl) endedEl.hidden = false;
+        if (countdownTimer) {
+          clearInterval(countdownTimer);
+          countdownTimer = null;
+        }
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+
+      if (daysEl) daysEl.textContent = pad(days);
+      if (hoursEl) hoursEl.textContent = pad(hours);
+      if (minsEl) minsEl.textContent = pad(mins);
+      if (secsEl) secsEl.textContent = pad(secs);
+    }
+
+    update();
+    if (targetMs - Date.now() > 0) {
+      countdownTimer = setInterval(update, 1000);
+    }
+  }
+
   function initViewInteractions() {
     initScrollReveal();
     initSpotlight();
     initBudgetForm();
+    initOffersCountdown();
   }
 
   /* ========================================================================
@@ -438,6 +497,16 @@
     if (spaLink) {
       e.preventDefault();
       navigateTo(spaLink.getAttribute("href") || "/inicio");
+      return;
+    }
+
+    const scrollTargetBtn = e.target.closest("[data-scroll-to]");
+    if (scrollTargetBtn) {
+      const targetId = scrollTargetBtn.getAttribute("data-scroll-to");
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
       return;
     }
 

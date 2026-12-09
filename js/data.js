@@ -946,6 +946,261 @@
           ]
         }
       }
+    },
+
+    offersCampaign: {
+      name: "HOSHI SPECIAL OFFERS — DEZEMBRO 2026",
+      endIso: "2026-12-31T23:59:59-03:00",
+      hero: {
+        eyebrow: "HOSHI SPECIAL OFFERS — DEZEMBRO 2026",
+        title: "O próximo nível do seu negócio começa aqui.",
+        subtitle: "Aproveite as condições especiais da HOSHI Legal Tech para desenvolver sua presença digital, modernizar sua empresa e transformar seus processos.",
+        highlight: "Sites profissionais a partir de R$ 350,00.",
+        complementary: "Websites, landing pages, dashboards, automações e soluções digitais desenvolvidas para empresas e profissionais que buscam eficiência, posicionamento e crescimento."
+      },
+      webOffers: [
+        {
+          id: "site-institucional-promocional",
+          num: "OFERTA 01",
+          title: "Site Institucional Profissional",
+          normalPrice: "R$ 2.990,00",
+          promoPrice: "R$ 350,00",
+          badge: "OFERTA ESPECIAL — R$ 350,00",
+          featured: true,
+          description: "Desenvolvimento de website institucional para empresas e profissionais que desejam estabelecer uma presença digital profissional.",
+          scope: [
+            "Até 5 páginas",
+            "Design profissional",
+            "Layout responsivo",
+            "Apresentação institucional",
+            "Apresentação de serviços",
+            "Formulário de contato",
+            "Integração com WhatsApp",
+            "SEO básico",
+            "Duas rodadas de ajustes"
+          ],
+          disclaimer: "Sistemas personalizados, áreas restritas, funcionalidades avançadas e integrações complexas não fazem parte deste pacote.",
+          ctaLabel: "QUERO MEU SITE"
+        },
+        {
+          id: "reformulacao-modernizacao",
+          num: "OFERTA 02",
+          title: "Reformulação e Modernização de Site",
+          normalPrice: "R$ 2.490,00",
+          promoPrice: "R$ 1.790,00",
+          badge: "CONDIÇÃO ESPECIAL",
+          featured: false,
+          description: "Modernização de websites existentes, com melhorias de interface, organização visual, experiência do usuário e apresentação profissional.",
+          scope: [],
+          disclaimer: null,
+          ctaLabel: "CONTRATAR ESTA OFERTA"
+        },
+        {
+          id: "landing-page-premium",
+          num: "OFERTA 03",
+          title: "Landing Page Premium",
+          normalPrice: "R$ 1.490,00",
+          promoPrice: "R$ 990,00",
+          badge: "CONDIÇÃO ESPECIAL",
+          featured: false,
+          description: "Página estratégica para apresentação de produtos, serviços e campanhas comerciais.",
+          scope: [
+            "Design profissional",
+            "Layout responsivo",
+            "Estrutura comercial",
+            "Formulário de conversão",
+            "Integração com WhatsApp",
+            "Organização estratégica das informações"
+          ],
+          disclaimer: null,
+          ctaLabel: "CONTRATAR ESTA OFERTA"
+        },
+        {
+          id: "pagina-de-captura",
+          num: "OFERTA 04",
+          title: "Página de Captura",
+          normalPrice: "R$ 990,00",
+          promoPrice: "R$ 497,00",
+          badge: "CONDIÇÃO ESPECIAL",
+          featured: false,
+          description: "Página objetiva para captação de contatos e geração de oportunidades comerciais.",
+          scope: [],
+          disclaimer: null,
+          ctaLabel: "CONTRATAR ESTA OFERTA"
+        },
+        {
+          id: "otimizacao-velocidade-performance",
+          num: "OFERTA 05",
+          title: "Otimização de Velocidade e Performance",
+          normalPrice: "R$ 790,00",
+          promoPrice: "R$ 397,00",
+          badge: "CONDIÇÃO ESPECIAL",
+          featured: false,
+          description: "Otimização técnica de websites existentes, buscando melhorar carregamento, desempenho e experiência de navegação.",
+          scope: [],
+          disclaimer: null,
+          ctaLabel: "CONTRATAR ESTA OFERTA"
+        }
+      ],
+      infrastructure: {
+        title: "Sua empresa pronta para estar online.",
+        service: "Configuração de Domínio, Hospedagem e SSL",
+        previousRef: "R$ 590,00",
+        annualPrice: "R$ 800,00",
+        description: "Configuração da infraestrutura necessária para disponibilização do website na internet.",
+        items: [
+          "Configuração de domínio",
+          "Configuração de hospedagem",
+          "Certificado SSL",
+          "Publicação do website",
+          "Configuração técnica inicial",
+          "Primeiro ano de hospedagem e domínio, conforme disponibilidade e condições do plano contratado"
+        ],
+        note: "Valor definido pela HOSHI para a modalidade anual de infraestrutura (não representa desconto sobre a referência anterior). Após o primeiro ano, a continuidade depende de renovação conforme as condições vigentes do plano contratado."
+      },
+      packages: [
+        {
+          id: "start-digital",
+          num: "PACOTE 01",
+          title: "START DIGITAL",
+          price: "R$ 350,00",
+          recommended: false,
+          items: [
+            "Website institucional promocional",
+            "Até 5 páginas",
+            "Design responsivo",
+            "Formulário",
+            "WhatsApp",
+            "SEO básico"
+          ],
+          note: "Infraestrutura contratada separadamente.",
+          ctaLabel: "QUERO MEU SITE"
+        },
+        {
+          id: "presenca-digital-completa",
+          num: "PACOTE 02",
+          title: "PRESENÇA DIGITAL COMPLETA",
+          price: "R$ 1.150,00",
+          recommended: true,
+          items: [
+            "Website institucional promocional: R$ 350,00",
+            "Configuração de infraestrutura anual: R$ 800,00",
+            "Configuração de domínio",
+            "Hospedagem do primeiro ano",
+            "SSL",
+            "Publicação do site"
+          ],
+          note: "Solução recomendada para quem deseja desenvolver e publicar seu website.",
+          ctaLabel: "CONTRATAR ESTA OFERTA"
+        },
+        {
+          id: "gestao-inteligente",
+          num: "PACOTE 03",
+          title: "GESTÃO INTELIGENTE",
+          price: "A partir de R$ 990,00",
+          recommended: false,
+          items: [
+            "Dashboard personalizado",
+            "Indicadores empresariais",
+            "Visualização de dados",
+            "Organização de informações",
+            "Painel de acompanhamento"
+          ],
+          note: "Valor inicial conforme escopo contratado. Projetos mais complexos dependem de orçamento.",
+          ctaLabel: "SOLICITAR ORÇAMENTO"
+        }
+      ],
+      customSolutions: {
+        title: "Sua empresa pode operar de forma mais inteligente.",
+        highlight: "PROJETOS A PARTIR DE R$ 990,00, CONFORME COMPLEXIDADE.",
+        items: [
+          "Dashboards empresariais",
+          "Painéis de gestão",
+          "Sistemas personalizados",
+          "Automação de processos",
+          "Integração entre plataformas",
+          "Inteligência artificial aplicada aos negócios",
+          "Ferramentas de organização empresarial"
+        ],
+        note: "Para serviços de automação, integrações e sistemas com escopo específico, realizamos análise e orçamento personalizado."
+      },
+      maintenance: {
+        title: "Sua presença digital não termina na publicação.",
+        subtitle: "Modalidades sugeridas de manutenção mensal, sujeitas à confirmação comercial antes da contratação.",
+        plans: [
+          {
+            id: "manutencao-essencial",
+            tier: "ESSENCIAL",
+            price: "R$ 99,00/mês",
+            items: [
+              "Atualizações simples",
+              "Suporte básico",
+              "Acompanhamento técnico dentro do escopo"
+            ]
+          },
+          {
+            id: "manutencao-profissional",
+            tier: "PROFISSIONAL",
+            price: "R$ 199,00/mês",
+            items: [
+              "Benefícios do plano Essencial",
+              "Até 2 horas mensais de alterações",
+              "Melhorias simples no website"
+            ]
+          },
+          {
+            id: "manutencao-premium",
+            tier: "PREMIUM",
+            price: "R$ 349,00/mês",
+            items: [
+              "Benefícios do plano Profissional",
+              "Até 5 horas mensais de melhorias",
+              "Acompanhamento ampliado"
+            ]
+          }
+        ],
+        disclaimers: [
+          "A manutenção é opcional.",
+          "Horas não utilizadas não são acumulativas.",
+          "Funcionalidades novas são orçadas separadamente.",
+          "Hospedagem e domínio não estão automaticamente incluídos.",
+          "Condições e prazos de atendimento deverão constar no contrato."
+        ]
+      },
+      faqs: [
+        {
+          q: "O site de R$ 350,00 é um website completo?",
+          a: "É um pacote institucional promocional com escopo delimitado de até 5 páginas. Projetos com funcionalidades avançadas são avaliados separadamente."
+        },
+        {
+          q: "A hospedagem está incluída no valor de R$ 350,00?",
+          a: "Não. A infraestrutura anual é contratada separadamente pelo valor de R$ 800,00."
+        },
+        {
+          q: "O pacote de R$ 1.150,00 inclui o quê?",
+          a: "Desenvolvimento do site institucional promocional e configuração da infraestrutura anual, conforme condições apresentadas."
+        },
+        {
+          q: "O site funciona em celulares?",
+          a: "Sim. Os websites promocionais possuem layout responsivo."
+        },
+        {
+          q: "Posso solicitar alterações?",
+          a: "Sim. O pacote contempla duas rodadas de ajustes dentro do escopo contratado."
+        },
+        {
+          q: "A hospedagem precisa ser renovada?",
+          a: "Sim. Após o primeiro ano, a continuidade depende de renovação conforme as condições vigentes."
+        },
+        {
+          q: "Posso solicitar um sistema personalizado?",
+          a: "Sim. A HOSHI desenvolve sistemas e soluções sob medida, mediante análise e orçamento."
+        },
+        {
+          q: "Até quando as ofertas são válidas?",
+          a: "As condições desta campanha são válidas para contratações realizadas até 31 de dezembro de 2026, às 23h59, horário de Brasília."
+        }
+      ]
     }
   };
 

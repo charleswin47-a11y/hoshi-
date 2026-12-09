@@ -199,6 +199,16 @@
         </div>
       </section>
 
+      <section class="promo-strip" aria-label="Campanha de ofertas especiais">
+        <div class="container promo-strip-inner">
+          <div class="promo-strip-copy">
+            <span class="promo-strip-tag">OFERTAS ESPECIAIS HOSHI</span>
+            <p>Sites profissionais a partir de R$ 350,00. Campanha válida até 31/12/2026.</p>
+          </div>
+          <a class="btn btn-primary btn-sm" href="#/ofertas">VER OFERTAS ${icon("arrowRight")}</a>
+        </div>
+      </section>
+
       <section class="section section-white">
         <div class="container">
           <div class="section-header reveal">
@@ -1146,9 +1156,241 @@
     `;
   }
 
+  /* ========================================================================
+     10. OFERTAS ESPECIAIS (HOSHI SPECIAL OFFERS — DEZEMBRO 2026)
+     ======================================================================== */
+  function renderOffers() {
+    const oc = global.HOSHI_DATA.offersCampaign;
+
+    return `
+      <section class="hero offers-hero">
+        <div class="container offers-hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> ${esc(oc.hero.eyebrow)}</span>
+            <h1 class="display-title">${esc(oc.hero.title)}</h1>
+            <p class="lead">${esc(oc.hero.subtitle)}</p>
+            <div class="offers-price-callout">${esc(oc.hero.highlight)}</div>
+            <p class="offers-complementary">${esc(oc.hero.complementary)}</p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-scroll-to="ofertas-web">Conhecer as ofertas ${icon("arrowRight")}</button>
+              <a class="btn btn-secondary" href="#/orcamento?servico=${encodeURIComponent("Campanha Ofertas HOSHI")}">Solicitar orçamento ${icon("arrowUpRight")}</a>
+            </div>
+          </div>
+
+          <aside class="countdown-card" aria-label="Contagem regressiva da campanha">
+            <span class="section-label">ESSAS CONDIÇÕES TERMINAM EM:</span>
+            <div class="countdown-grid" id="ofertas-countdown" data-end-iso="${esc(oc.endIso)}">
+              <div class="countdown-unit">
+                <strong data-cd="days">--</strong>
+                <span>Dias</span>
+              </div>
+              <div class="countdown-unit">
+                <strong data-cd="hours">--</strong>
+                <span>Horas</span>
+              </div>
+              <div class="countdown-unit">
+                <strong data-cd="minutes">--</strong>
+                <span>Minutos</span>
+              </div>
+              <div class="countdown-unit">
+                <strong data-cd="seconds">--</strong>
+                <span>Segundos</span>
+              </div>
+            </div>
+            <div class="countdown-ended" id="ofertas-ended" hidden>
+              <strong>CAMPANHA ENCERRADA.</strong>
+              <p>As condições especiais desta campanha chegaram ao fim. Conheça nossos serviços e solicite uma proposta personalizada.</p>
+              <a class="btn btn-primary btn-sm" href="#/orcamento">Solicitar proposta personalizada ${icon("arrowUpRight")}</a>
+            </div>
+            <p class="countdown-footnote">Válido até 31/12/2026 às 23h59min59s (Horário de Brasília · America/Sao_Paulo).</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section-white" id="ofertas-web">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="section-header-copy">
+              <span class="section-label">Desenvolvimento Web</span>
+              <h2 class="section-title">Soluções digitais com condições especiais.</h2>
+              <p>Escolha a solução ideal para o momento do seu negócio.</p>
+            </div>
+          </div>
+
+          <div class="offers-grid">
+            ${oc.webOffers.map(offer => `
+              <article class="offer-card ${offer.featured ? "is-featured" : ""} reveal">
+                <div class="offer-card-top">
+                  <span class="plan-tier">${esc(offer.num)}</span>
+                  <span class="badge ${offer.featured ? "badge-real" : "badge-neutral"}">${esc(offer.badge)}</span>
+                </div>
+                <h3>${esc(offer.title)}</h3>
+                <div class="offer-pricing">
+                  <span class="offer-old-price">De ${esc(offer.normalPrice)}</span>
+                  <strong class="offer-promo-price">Por ${esc(offer.promoPrice)}</strong>
+                </div>
+                <p class="offer-desc">${esc(offer.description)}</p>
+                ${offer.scope.length ? `
+                  <ul class="plan-features">
+                    ${offer.scope.map(s => `<li>${icon("check")}<span>${esc(s)}</span></li>`).join("")}
+                  </ul>
+                ` : ""}
+                ${offer.disclaimer ? `<p class="offer-disclaimer">${esc(offer.disclaimer)}</p>` : ""}
+                <div class="plan-footer">
+                  <a class="btn ${offer.featured ? "btn-primary" : "btn-secondary"}" href="#/orcamento?item=${encodeURIComponent(offer.title + " (" + offer.promoPrice + ")")}">
+                    ${esc(offer.ctaLabel)} ${icon("arrowUpRight")}
+                  </a>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="infra-panel reveal">
+            <div>
+              <span class="section-label">Infraestrutura Digital</span>
+              <h2 class="section-title">${esc(oc.infrastructure.title)}</h2>
+              <h3 style="font-family:var(--font-display);font-size:20px;color:#fff;margin-bottom:10px;">${esc(oc.infrastructure.service)}</h3>
+              <p class="lead" style="margin-bottom:20px;">${esc(oc.infrastructure.description)}</p>
+              <ul class="plan-features" style="margin-bottom:18px;">
+                ${oc.infrastructure.items.map(i => `<li>${icon("check")}<span>${esc(i)}</span></li>`).join("")}
+              </ul>
+              <p class="offer-disclaimer">${esc(oc.infrastructure.note)}</p>
+            </div>
+            <div class="infra-price-box">
+              <span class="plan-tier">Modalidade Anual</span>
+              <div class="infra-price-main">${esc(oc.infrastructure.annualPrice)}</div>
+              <span class="infra-price-ref">Referência anterior: ${esc(oc.infrastructure.previousRef)}</span>
+              <a class="btn btn-primary" style="width:100%;margin-top:20px;" href="#/orcamento?item=${encodeURIComponent(oc.infrastructure.service + " (" + oc.infrastructure.annualPrice + " anual)")}">
+                CONTRATAR ESTA OFERTA ${icon("arrowUpRight")}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-white">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="section-header-copy">
+              <span class="section-label">Pacotes Combinados</span>
+              <h2 class="section-title">Pacotes para quem quer ir além.</h2>
+            </div>
+          </div>
+
+          <div class="packages-grid">
+            ${oc.packages.map(pkg => `
+              <article class="plan-card ${pkg.recommended ? "is-featured" : ""} reveal">
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <span class="plan-tier">${esc(pkg.num)}</span>
+                    ${pkg.recommended ? `<span class="badge badge-real">Recomendado</span>` : ""}
+                  </div>
+                  <h3 style="font-family:var(--font-display);font-size:20px;margin:8px 0 12px;">${esc(pkg.title)}</h3>
+                  <div class="plan-price-block">
+                    <div class="plan-price">${esc(pkg.price)}</div>
+                  </div>
+                </div>
+                <ul class="plan-features">
+                  ${pkg.items.map(i => `<li>${icon("check")}<span>${esc(i)}</span></li>`).join("")}
+                </ul>
+                <p class="offer-disclaimer">${esc(pkg.note)}</p>
+                <div class="plan-footer">
+                  <a class="btn ${pkg.recommended ? "btn-primary" : "btn-secondary"}" href="#/orcamento?item=${encodeURIComponent(pkg.title + " (" + pkg.price + ")")}">
+                    ${esc(pkg.ctaLabel)} ${icon("arrowUpRight")}
+                  </a>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="about-split">
+            <div>
+              <span class="section-label">Sistemas, Automações &amp; IA</span>
+              <h2 class="section-title">${esc(oc.customSolutions.title)}</h2>
+              <p class="offers-price-callout" style="margin-bottom:16px;">${esc(oc.customSolutions.highlight)}</p>
+              <p class="lead" style="margin-bottom:24px;">${esc(oc.customSolutions.note)}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:12px;">
+                <a class="btn btn-primary" href="#/orcamento?servico=${encodeURIComponent("Sistemas personalizados")}">SOLICITAR ORÇAMENTO ${icon("arrowUpRight")}</a>
+                <a class="btn btn-secondary" href="#/servicos">CONHECER AS SOLUÇÕES ${icon("arrowRight")}</a>
+              </div>
+            </div>
+            <div class="pillar-card">
+              <span class="section-label" style="margin-bottom:14px;">Soluções sob medida</span>
+              <ul class="plan-features">
+                ${oc.customSolutions.items.map(item => `<li>${icon("check")}<span>${esc(item)}</span></li>`).join("")}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-white">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="section-header-copy">
+              <span class="section-label">Manutenção e Suporte</span>
+              <h2 class="section-title">${esc(oc.maintenance.title)}</h2>
+              <p>${esc(oc.maintenance.subtitle)}</p>
+            </div>
+          </div>
+
+          <div class="packages-grid">
+            ${oc.maintenance.plans.map(m => `
+              <article class="care-card reveal">
+                <span class="plan-tier">${esc(m.tier)}</span>
+                <div class="care-price">${esc(m.price)}</div>
+                <ul class="plan-features" style="margin:6px 0 12px;">
+                  ${m.items.map(i => `<li>${icon("check")}<span>${esc(i)}</span></li>`).join("")}
+                </ul>
+                <div style="margin-top:auto;">
+                  <a class="btn btn-secondary btn-sm" style="width:100%;" href="#/orcamento?item=${encodeURIComponent("Manutenção " + m.tier + " (" + m.price + ")")}">
+                    FALAR COM A HOSHI ${icon("arrowRight")}
+                  </a>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+
+          <div class="legal-placeholder" style="margin-top:24px;">
+            <strong>Condições gerais de manutenção:</strong>
+            ${oc.maintenance.disclaimers.map(d => esc(d)).join(" ")}
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="section-header-copy">
+              <span class="section-label">Dúvidas da campanha</span>
+              <h2 class="section-title">Perguntas frequentes</h2>
+            </div>
+          </div>
+          <div class="faq-list">
+            ${oc.faqs.map(item => `
+              <details class="faq-item reveal">
+                <summary>${esc(item.q)} <span class="faq-plus" aria-hidden="true">+</span></summary>
+                <p>${esc(item.a)}</p>
+              </details>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
   global.HOSHI_COMPONENTS = {
     renderHome,
     renderPlans,
+    renderOffers,
     renderServices,
     renderProjects,
     renderProcess,
