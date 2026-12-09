@@ -1964,6 +1964,39 @@ h1, h2, h3, h4, p, ul, ol {
     width: min(var(--container), calc(100% - 32px));
   }
 
+  .hero-grid > *,
+  .about-split > *,
+  .budget-layout > *,
+  .legal-layout > *,
+  .services-explorer > *,
+  .projects-grid > *,
+  .plans-grid > * {
+    min-width: 0;
+  }
+
+  .display-title {
+    font-size: clamp(28px, 7.8vw, 40px);
+    overflow-wrap: break-word;
+  }
+
+  .section-title {
+    font-size: clamp(23px, 6.2vw, 32px);
+    overflow-wrap: break-word;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .hero-panel {
+    padding: 20px 16px;
+  }
+
+  .architecture-card {
+    padding: 14px;
+  }
+
   .site-header {
     background: var(--bg);
     backdrop-filter: none;
@@ -1977,10 +2010,7 @@ h1, h2, h3, h4, p, ul, ol {
   .main-nav {
     display: none;
     position: fixed;
-    top: var(--header-h);
-    left: 0;
-    right: 0;
-    height: calc(100dvh - var(--header-h));
+    inset: var(--header-h) 0 0 0;
     background: var(--bg);
     padding: 24px 20px 36px;
     flex-direction: column;

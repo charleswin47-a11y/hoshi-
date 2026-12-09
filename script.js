@@ -526,15 +526,17 @@
     }
   });
 
-  window.addEventListener("hashchange", () => {
-    renderCurrentRoute(true);
-  });
+  if (appView) {
+    window.addEventListener("hashchange", () => {
+      renderCurrentRoute(true);
+    });
 
-  window.addEventListener("popstate", () => {
-    renderCurrentRoute(true);
-  });
+    window.addEventListener("popstate", () => {
+      renderCurrentRoute(true);
+    });
 
-  // Inicialização
-  renderCurrentRoute(false);
+    renderCurrentRoute(false);
+  }
+
   initCookieBanner();
 })();
