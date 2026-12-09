@@ -208,21 +208,21 @@
               <p>Combinamos engenharia de software, direção de arte e estratégia comercial para gerar autoridade real e eficiência operacional.</p>
             </div>
           </div>
-          <div class="editorial-rows">
-            <article class="editorial-row reveal">
-              <span class="editorial-row-num">01</span>
+          <div class="value-grid">
+            <article class="value-item reveal">
+              <div class="value-icon">${icon("layers")}</div>
               <h3>Autoridade sem genéricos</h3>
-              <p>Interfaces sóbrias e exclusivas, desenhadas para transmitir confiança imediata ao cliente — sem aparência de template pronto.</p>
+              <p>Interfaces sóbrias e exclusivas, desenhadas para transmitir confiança imediata ao cliente.</p>
             </article>
-            <article class="editorial-row reveal">
-              <span class="editorial-row-num">02</span>
+            <article class="value-item reveal">
+              <div class="value-icon">${icon("shield")}</div>
               <h3>Segurança e LGPD</h3>
-              <p>Arquitetura pensada para empresas e profissionais que lidam com dados sensíveis e exigem confiabilidade técnica.</p>
+              <p>Soluções preparadas para empresas e profissionais que lidam com dados sensíveis e exigem confiabilidade.</p>
             </article>
-            <article class="editorial-row reveal">
-              <span class="editorial-row-num">03</span>
-              <h3>Automação e eficiência</h3>
-              <p>Menos tarefas repetitivas, atendimento mais ágil no WhatsApp e integração direta com CRM e sistemas internos.</p>
+            <article class="value-item reveal">
+              <div class="value-icon">${icon("workflow")}</div>
+              <h3>Automação e ROI</h3>
+              <p>Menos tarefas repetitivas, atendimento mais rápido no WhatsApp e integração direta com CRM.</p>
             </article>
           </div>
         </div>
