@@ -740,6 +740,212 @@
           a: "Solicite uma demonstração guiada pelo WhatsApp ou preencha o formulário de orçamento para agendar uma apresentação ao vivo do painel."
         }
       ]
+    },
+
+    legalDocs: {
+      lastUpdated: "09 de dezembro de 2026",
+      nav: [
+        { slug: "politica-de-privacidade", path: "/politica-de-privacidade", title: "Política de Privacidade" },
+        { slug: "politica-de-cookies", path: "/politica-de-cookies", title: "Política de Cookies" },
+        { slug: "termos-de-uso", path: "/termos-de-uso", title: "Termos de Uso" },
+        { slug: "aviso-legal", path: "/aviso-legal", title: "Aviso Legal" }
+      ],
+      docs: {
+        "politica-de-privacidade": {
+          title: "Política de Privacidade",
+          kicker: "Documento 01 · Proteção de Dados (LGPD)",
+          intro: "Esta Política descreve como a HOSHI trata informações fornecidas por visitantes e potenciais clientes durante a navegação e o uso do formulário de orçamento deste site, tendo a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD) como referência.",
+          sections: [
+            {
+              heading: "1. Dados coletados pelos formulários",
+              paragraphs: [
+                "Atualmente, este site não realiza cadastro de contas de usuário, login nem coleta automática em banco de dados próprio. O único ponto de entrada de dados pessoais é o formulário da página Orçamento, no qual o visitante pode informar voluntariamente:"
+              ],
+              list: [
+                "Nome completo e empresa/escritório (opcional);",
+                "Contato para retorno (WhatsApp ou e-mail);",
+                "Segmento de atuação, tipo de projeto, objetivo, funcionalidades desejadas, prazo e observações adicionais."
+              ]
+            },
+            {
+              heading: "2. Finalidades do tratamento",
+              paragraphs: [
+                "As informações preenchidas no formulário são utilizadas exclusivamente para compor uma mensagem estruturada de briefing comercial e encaminhá-la ao atendimento da HOSHI via WhatsApp (+55 21 99506-0134), viabilizando a resposta à solicitação de orçamento ou demonstração."
+              ]
+            },
+            {
+              heading: "3. Bases legais aplicáveis",
+              paragraphs: [
+                "Quando aplicável nos termos da LGPD, o tratamento de dados decorrente do contato comercial fundamenta-se especialmente em:"
+              ],
+              list: [
+                "Procedimentos preliminares relacionados a contrato ou solicitação de proposta comercial a pedido do titular (art. 7º, V);",
+                "Consentimento do titular ou legítimo interesse, conforme a natureza da interação e a escolha de preferências de cookies."
+              ]
+            },
+            {
+              heading: "4. Armazenamento e segurança",
+              paragraphs: [
+                "Este site estático não armazena os dados do formulário em banco de dados próprio. Ao clicar em enviar, o conteúdo é formatado localmente no navegador e aberto diretamente no aplicativo ou versão web do WhatsApp para envio voluntário pelo usuário.",
+                "Adotamos conexão segura via HTTPS na entrega das páginas e evitamos a retenção desnecessária de informações no lado do cliente. As preferências de cookies são salvas apenas localmente no navegador (localStorage)."
+              ]
+            },
+            {
+              heading: "5. Compartilhamento com terceiros",
+              paragraphs: [
+                "A HOSHI não vende nem comercializa dados pessoais. O site utiliza infraestrutura de hospedagem estática (Cloudflare) e carregamento de fontes tipográficas (Google Fonts). Ao optar por enviar o briefing pelo WhatsApp, o tráfego da mensagem ocorre pela plataforma WhatsApp (Meta), sujeita às respectivas políticas do provedor."
+              ]
+            },
+            {
+              heading: "6. Direitos dos titulares",
+              paragraphs: [
+                "Nos termos do art. 18 da LGPD, o titular pode solicitar, mediante confirmação de identidade: confirmação da existência de tratamento, acesso aos dados, correção de dados incompletos ou desatualizados, eliminação de dados tratados com consentimento, bem como informações sobre eventual compartilhamento."
+              ]
+            },
+            {
+              heading: "7. Canal para solicitações de privacidade",
+              paragraphs: [
+                "Para exercer seus direitos ou esclarecer dúvidas sobre privacidade, utilize o canal comercial oficial pelo WhatsApp +55 21 99506-0134."
+              ],
+              placeholder: "Dados pendentes de publicação institucional: [Razão social e CNPJ da HOSHI — a preencher] · [E-mail dedicado para encarregado/privacidade (DPO) — a preencher] · [Endereço comercial completo — a preencher]."
+            }
+          ]
+        },
+
+        "politica-de-cookies": {
+          title: "Política de Cookies",
+          kicker: "Documento 02 · Preferências e Armazenamento Local",
+          intro: "Esta Política explica o que são cookies e tecnologias equivalentes de armazenamento no navegador, o que está efetivamente ativo neste site e como você pode gerenciar suas preferências.",
+          sections: [
+            {
+              heading: "1. O que são cookies",
+              paragraphs: [
+                "Cookies são pequenos arquivos de texto armazenados no navegador durante o acesso a um site. Tecnologias semelhantes, como o armazenamento local (localStorage), também permitem guardar preferências diretamente no dispositivo do visitante."
+              ]
+            },
+            {
+              heading: "2. Cookies e armazenamentos essenciais",
+              paragraphs: [
+                "Este site utiliza armazenamento local estritamente necessário para registrar a sua escolha no banner de consentimento de cookies (chave localStorage: hoshi_cookie_consent), evitando que o aviso seja exibido repetidamente a cada acesso."
+              ]
+            },
+            {
+              heading: "3. Cookies analíticos",
+              paragraphs: [
+                "No momento da última atualização deste documento, este site NÃO possui ferramentas de analytics de terceiros (como Google Analytics ou equivalentes) instaladas ou ativas. Caso venham a ser incorporadas futuramente, permanecerão desativadas até que haja escolha válida de consentimento pelo usuário."
+              ]
+            },
+            {
+              heading: "4. Cookies de marketing",
+              paragraphs: [
+                "Atualmente, este site NÃO utiliza pixels de publicidade, remarketing ou rastreamento de conversão de terceiros (como Meta Pixel ou Google Ads). A opção de marketing nas preferências permanece desativada por padrão e não dispara nenhum script externo sem autorização prévia."
+              ]
+            },
+            {
+              heading: "5. Finalidades e duração",
+              paragraphs: [
+                "O registro local de preferências permanece salvo no navegador até que você limpe os dados do site ou altere sua escolha no painel de preferências. Recursos de infraestrutura de entrega (CDN) podem utilizar identificadores técnicos temporários estritamente voltados à segurança e disponibilidade da rede."
+              ]
+            },
+            {
+              heading: "6. Como gerenciar preferências",
+              paragraphs: [
+                "Você pode aceitar todos os cookies, rejeitar categorias não essenciais ou personalizar sua escolha a qualquer momento clicando em “Preferências de Cookies” no rodapé do site, além de poder bloquear ou apagar cookies diretamente nas configurações do seu navegador."
+              ]
+            }
+          ]
+        },
+
+        "termos-de-uso": {
+          title: "Termos de Uso",
+          kicker: "Documento 03 · Condições de Navegação",
+          intro: "Estes Termos de Uso regulam o acesso e a navegação no site institucional da HOSHI. Ao utilizar estas páginas, o visitante concorda com as condições descritas abaixo.",
+          sections: [
+            {
+              heading: "1. Regras de utilização do site",
+              paragraphs: [
+                "O site da HOSHI tem finalidade informativa e comercial, permitindo conhecer nossos serviços, planos, portfólio, metodologia e solicitar propostas ou demonstrações.",
+                "O visitante compromete-se a utilizar o site de forma lícita, ética e compatível com sua finalidade, abstendo-se de tentar comprometer a disponibilidade, segurança ou integridade do ambiente."
+              ]
+            },
+            {
+              heading: "2. Propriedade intelectual",
+              paragraphs: [
+                "A marca HOSHI, textos institucionais, arquitetura visual, código-fonte, layout e capturas do sistema HOSHI LEGAL OS exibidas neste site pertencem à HOSHI ou são apresentados com autorização aplicável. Projetos de clientes exibidos no portfólio preservam a titularidade das respectivas marcas e domínios de seus proprietários."
+              ]
+            },
+            {
+              heading: "3. Responsabilidades",
+              paragraphs: [
+                "A HOSHI empenha-se em manter as informações do site atualizadas e o ambiente acessível, mas não garante disponibilidade ininterrupta diante de falhas de rede, manutenção de provedores ou fatores externos."
+              ]
+            },
+            {
+              heading: "4. Restrições de uso",
+              paragraphs: [
+                "É vedada a reprodução integral, cópia automatizada (scraping abusivo), redistribuição comercial não autorizada do layout ou uso da marca HOSHI de forma que sugira associação ou endosso inexistente."
+              ]
+            },
+            {
+              heading: "5. Links externos",
+              paragraphs: [
+                "Este site contém links para páginas externas (como portfólio de clientes, WhatsApp e Instagram). A HOSHI não controla nem se responsabiliza pelo conteúdo, disponibilidade ou políticas de privacidade de sites de terceiros."
+              ]
+            },
+            {
+              heading: "6. Atualizações dos termos",
+              paragraphs: [
+                "Estes Termos podem ser revisados a qualquer momento para refletir melhorias técnicas, novos serviços ou ajustes operacionais, passando a vigorar a partir da data de atualização indicada no topo da página."
+              ]
+            }
+          ]
+        },
+
+        "aviso-legal": {
+          title: "Aviso Legal",
+          kicker: "Documento 04 · Transparência Institucional",
+          intro: "Informações gerais sobre a natureza do site, escopo comercial e limites de responsabilidade aplicáveis à navegação.",
+          sections: [
+            {
+              heading: "1. Identificação da HOSHI",
+              paragraphs: [
+                "Este site pertence à HOSHI, estúdio de desenvolvimento digital e tecnologia com atuação a partir do Rio de Janeiro · Brasil."
+              ],
+              placeholder: "Dados empresariais pendentes de inclusão: [Razão Social — a preencher] · [CNPJ — a preencher] · [Endereço completo — a preencher] · [E-mail oficial — a preencher]."
+            },
+            {
+              heading: "2. Natureza institucional e comercial",
+              paragraphs: [
+                "O conteúdo publicado tem caráter exclusivamente informativo e comercial. Nenhuma página deste site constitui consultoria jurídica, contábil ou garantia de resultado financeiro específico."
+              ]
+            },
+            {
+              heading: "3. Informações sobre serviços e demonstrações",
+              paragraphs: [
+                "Descrições de planos, funcionalidades, prazos estimados e módulos avulsos servem como referência inicial. Todo projeto é formalizado mediante proposta comercial própria, com escopo, prazos e condições acordados entre as partes.",
+                "Demonstrações identificadas como “Demonstração Conceitual” e dados ilustrativos exibidos em previews do HOSHI LEGAL OS são exemplos visuais para apresentação de interface e não representam clientes ou métricas reais de terceiros."
+              ]
+            },
+            {
+              heading: "4. Limitações de responsabilidade",
+              paragraphs: [
+                "Na extensão permitida pela legislação aplicável, a HOSHI não se responsabiliza por decisões tomadas exclusivamente com base em descrições gerais do site sem contratação e levantamento técnico formal, nem por indisponibilidades de serviços externos integrados."
+              ]
+            },
+            {
+              heading: "5. Canais oficiais de contato",
+              paragraphs: [
+                "Para atendimento comercial, suporte ou solicitações formais, utilize apenas os canais divulgados neste site:"
+              ],
+              list: [
+                "WhatsApp comercial: +55 21 99506-0134",
+                "Instagram oficial: @hoshi.sti (https://www.instagram.com/hoshi.sti/)",
+                "Localidade: Rio de Janeiro · Brasil"
+              ]
+            }
+          ]
+        }
+      }
     }
   };
 

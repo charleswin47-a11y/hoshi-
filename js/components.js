@@ -208,21 +208,21 @@
               <p>Combinamos engenharia de software, direção de arte e estratégia comercial para gerar autoridade real e eficiência operacional.</p>
             </div>
           </div>
-          <div class="value-grid">
-            <article class="value-item reveal">
-              <div class="value-icon">${icon("layers")}</div>
+          <div class="editorial-rows">
+            <article class="editorial-row reveal">
+              <span class="editorial-row-num">01</span>
               <h3>Autoridade sem genéricos</h3>
-              <p>Interfaces sóbrias e exclusivas, desenhadas para transmitir confiança imediata ao cliente.</p>
+              <p>Interfaces sóbrias e exclusivas, desenhadas para transmitir confiança imediata ao cliente — sem aparência de template pronto.</p>
             </article>
-            <article class="value-item reveal">
-              <div class="value-icon">${icon("shield")}</div>
+            <article class="editorial-row reveal">
+              <span class="editorial-row-num">02</span>
               <h3>Segurança e LGPD</h3>
-              <p>Soluções preparadas para empresas e profissionais que lidam com dados sensíveis e exigem confiabilidade.</p>
+              <p>Arquitetura pensada para empresas e profissionais que lidam com dados sensíveis e exigem confiabilidade técnica.</p>
             </article>
-            <article class="value-item reveal">
-              <div class="value-icon">${icon("workflow")}</div>
-              <h3>Automação e ROI</h3>
-              <p>Menos tarefas repetitivas, atendimento mais rápido no WhatsApp e integração direta com CRM.</p>
+            <article class="editorial-row reveal">
+              <span class="editorial-row-num">03</span>
+              <h3>Automação e eficiência</h3>
+              <p>Menos tarefas repetitivas, atendimento mais ágil no WhatsApp e integração direta com CRM e sistemas internos.</p>
             </article>
           </div>
         </div>
@@ -1055,6 +1055,97 @@
     `;
   }
 
+  /* ========================================================================
+     9. DOCUMENTOS LEGAIS E INSTITUCIONAIS
+     ======================================================================== */
+  function renderLegalDoc(slug) {
+    const legal = global.HOSHI_DATA.legalDocs;
+    const doc = legal.docs[slug] || legal.docs["politica-de-privacidade"];
+
+    return `
+      <section class="section">
+        <div class="container">
+          <div class="legal-layout">
+            <aside class="legal-sidebar" aria-label="Navegação entre documentos legais">
+              <span class="section-label" style="margin-bottom:8px;">Documentos</span>
+              ${legal.nav.map(item => `
+                <a class="legal-nav-link ${item.slug === slug ? "is-active" : ""}" href="${esc(item.path)}" data-spa-link>
+                  ${esc(item.title)}
+                </a>
+              `).join("")}
+              <button type="button" class="legal-nav-link" data-open-cookie-prefs style="background:none;border-top:0;border-right:0;border-bottom:0;text-align:left;">
+                Preferências de Cookies
+              </button>
+            </aside>
+
+            <article class="legal-doc">
+              <span class="eyebrow"><span class="eyebrow-dot"></span> ${esc(doc.kicker)}</span>
+              <h1 class="display-title">${esc(doc.title)}</h1>
+              <p class="lead" style="margin-bottom:20px;">${esc(doc.intro)}</p>
+              <div class="legal-meta">Última atualização: ${esc(legal.lastUpdated)}</div>
+
+              ${doc.sections.map(sec => `
+                <section class="legal-section">
+                  <h2>${esc(sec.heading)}</h2>
+                  ${(sec.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join("")}
+                  ${sec.list ? `<ul>${sec.list.map(li => `<li>${esc(li)}</li>`).join("")}</ul>` : ""}
+                  ${sec.placeholder ? `<div class="legal-placeholder">${esc(sec.placeholder)}</div>` : ""}
+                </section>
+              `).join("")}
+            </article>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderCookiePreferencesModal(prefs) {
+    return `
+      <button type="button" class="modal-close" data-close-modal aria-label="Fechar preferências">${icon("close")}</button>
+      <span class="section-label">Privacidade & Cookies</span>
+      <h2 style="font-family:var(--font-display);font-size:26px;margin-bottom:8px;">Preferências de Cookies</h2>
+      <p style="font-size:14.5px;color:var(--ink-secondary);margin-bottom:20px;">
+        Gerencie suas preferências de armazenamento e cookies. Categorias não essenciais permanecem desativadas por padrão até sua autorização explícita.
+      </p>
+
+      <div class="cookie-pref-row">
+        <div>
+          <strong>Essenciais (Armazenamento local)</strong>
+          <span>Necessários para registrar sua escolha de consentimento e manter o funcionamento básico do site.</span>
+        </div>
+        <span class="badge badge-neutral">Sempre ativo</span>
+      </div>
+
+      <div class="cookie-pref-row">
+        <div>
+          <strong>Analíticos</strong>
+          <span>Atualmente não há ferramentas de analytics instaladas neste site. Caso venham a ser habilitadas no futuro, respeitarão esta opção.</span>
+        </div>
+        <label class="cookie-switch">
+          <input type="checkbox" id="pref-analytics" ${prefs.analytics ? "checked" : ""}>
+          <span>Permitir</span>
+        </label>
+      </div>
+
+      <div class="cookie-pref-row">
+        <div>
+          <strong>Marketing</strong>
+          <span>Atualmente não há pixels ou rastreadores de publicidade ativos neste site. Permanece desativado por padrão.</span>
+        </div>
+        <label class="cookie-switch">
+          <input type="checkbox" id="pref-marketing" ${prefs.marketing ? "checked" : ""}>
+          <span>Permitir</span>
+        </label>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;">
+        <button type="button" class="btn btn-primary" data-cookie-save>Salvar preferências</button>
+        <button type="button" class="btn btn-secondary" data-cookie-accept-all>Aceitar todos</button>
+        <button type="button" class="btn btn-secondary" data-cookie-reject>Rejeitar não essenciais</button>
+      </div>
+    `;
+  }
+
   global.HOSHI_COMPONENTS = {
     renderHome,
     renderPlans,
@@ -1064,6 +1155,8 @@
     renderAbout,
     renderBudget,
     renderLegalDashboard,
+    renderLegalDoc,
+    renderCookiePreferencesModal,
     renderProjectModalContent
   };
 })(window);

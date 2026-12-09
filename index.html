@@ -96,10 +96,15 @@
         </div>
 
         <div class="footer-col">
-          <h4>Institucional</h4>
+          <h4>Institucional & Legal</h4>
           <ul>
             <li><a href="#/sobre">Sobre a HOSHI</a></li>
             <li><a href="#/orcamento">Solicitar orçamento</a></li>
+            <li><a href="/politica-de-privacidade" data-spa-link>Política de Privacidade</a></li>
+            <li><a href="/politica-de-cookies" data-spa-link>Política de Cookies</a></li>
+            <li><a href="/termos-de-uso" data-spa-link>Termos de Uso</a></li>
+            <li><a href="/aviso-legal" data-spa-link>Aviso Legal</a></li>
+            <li><button type="button" class="footer-link-btn" data-open-cookie-prefs>Preferências de Cookies</button></li>
           </ul>
         </div>
 
@@ -136,8 +141,21 @@
     </div>
   </footer>
 
-  <!-- Modal de Projeto / Demonstração Navegável -->
-  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-label="Detalhes do projeto" hidden>
+  <!-- Banner de Cookies -->
+  <aside class="cookie-banner" id="cookie-banner" role="region" aria-label="Preferências de cookies">
+    <p>
+      Utilizamos armazenamento local essencial para lembrar suas preferências. Não há ferramentas de analytics ou marketing ativas no momento. Saiba mais em nossa
+      <a href="/politica-de-cookies" data-spa-link>Política de Cookies</a> e <a href="/politica-de-privacidade" data-spa-link>Política de Privacidade</a>.
+    </p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-primary btn-sm" data-cookie-accept-all>Aceitar todos</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-cookie-reject>Rejeitar não essenciais</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-open-cookie-prefs>Personalizar</button>
+    </div>
+  </aside>
+
+  <!-- Modal de Projeto / Demonstração Navegável / Preferências de Cookies -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-label="Janela de detalhes" hidden>
     <div class="modal-dialog" id="project-modal-content"></div>
   </div>
 

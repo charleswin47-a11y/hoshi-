@@ -57,8 +57,31 @@
     "legal-dashboard": {
       title: "HOSHI LEGAL OS — Gestão Jurídica",
       desc: "Controle de processos, prazos, clientes, financeiro e permissões em um único sistema jurídico."
+    },
+    "politica-de-privacidade": {
+      title: "Política de Privacidade — HOSHI",
+      desc: "Informações sobre tratamento de dados pessoais e direitos dos titulares conforme a LGPD."
+    },
+    "politica-de-cookies": {
+      title: "Política de Cookies — HOSHI",
+      desc: "Saiba quais cookies e armazenamentos locais são utilizados e como gerenciar suas preferências."
+    },
+    "termos-de-uso": {
+      title: "Termos de Uso — HOSHI",
+      desc: "Condições gerais de uso, propriedade intelectual e responsabilidades ao navegar no site da HOSHI."
+    },
+    "aviso-legal": {
+      title: "Aviso Legal — HOSHI",
+      desc: "Identificação institucional, natureza comercial e limitações de responsabilidade do site da HOSHI."
     }
   };
+
+  const LEGAL_ROUTES = new Set([
+    "politica-de-privacidade",
+    "politica-de-cookies",
+    "termos-de-uso",
+    "aviso-legal"
+  ]);
 
   /* ========================================================================
      Menu Mobile
@@ -88,14 +111,29 @@
   }
 
   /* ========================================================================
-     Roteador Hash
+     Roteador (History API + Hash Fallback)
      ======================================================================== */
-  function parseHash() {
-    const raw = (window.location.hash || "#/inicio").replace(/^#\/?/, "");
-    const [pathPart, queryPart] = raw.split("?");
-    const route = ROUTE_META[pathPart] ? pathPart : "inicio";
-    const params = new URLSearchParams(queryPart || "");
-    return { route, params };
+  function parseRoute() {
+    if (window.location.hash) {
+      const raw = window.location.hash.replace(/^#\/?/, "");
+      const [pathPart, queryPart] = raw.split("?");
+      const route = ROUTE_META[pathPart] ? pathPart : "inicio";
+      return { route, params: new URLSearchParams(queryPart || "") };
+    }
+
+    const pathname = window.location.pathname.replace(/^\/+|\/+$/g, "");
+    const route = ROUTE_META[pathname] ? pathname : "inicio";
+    return { route, params: new URLSearchParams(window.location.search || "") };
+  }
+
+  function navigateTo(targetPath) {
+    const clean = targetPath.replace(/^\/+/, "");
+    if (window.location.protocol === "file:") {
+      window.location.hash = `#/${clean}`;
+    } else {
+      window.history.pushState({}, "", `/${clean}`);
+      renderCurrentRoute(true);
+    }
   }
 
   function updateNavActive(route) {
@@ -118,7 +156,7 @@
   }
 
   function renderCurrentRoute(scrollToTop) {
-    const { route, params } = parseHash();
+    const { route, params } = parseRoute();
     state.route = route;
 
     if (route === "servicos" && params.get("s")) {
@@ -156,6 +194,12 @@
         break;
       case "legal-dashboard":
         html = C.renderLegalDashboard(state.ldScreenId);
+        break;
+      case "politica-de-privacidade":
+      case "politica-de-cookies":
+      case "termos-de-uso":
+      case "aviso-legal":
+        html = C.renderLegalDoc(route);
         break;
       case "inicio":
       default:
@@ -331,7 +375,100 @@
     document.body.style.overflow = "";
   }
 
+  /* ========================================================================
+     Gestor de Consentimento de Cookies
+     ======================================================================== */
+  const COOKIE_KEY = "hoshi_cookie_consent";
+  const cookieBanner = document.getElementById("cookie-banner");
+
+  function getSavedCookiePrefs() {
+    try {
+      const raw = localStorage.getItem(COOKIE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return {
+        essential: true,
+        analytics: Boolean(parsed.analytics),
+        marketing: Boolean(parsed.marketing),
+        updatedAt: parsed.updatedAt || null
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  function saveCookiePrefs(prefs) {
+    const payload = {
+      essential: true,
+      analytics: Boolean(prefs.analytics),
+      marketing: Boolean(prefs.marketing),
+      updatedAt: new Date().toISOString()
+    };
+    try {
+      localStorage.setItem(COOKIE_KEY, JSON.stringify(payload));
+    } catch {
+      // Ignora se armazenamento local estiver bloqueado
+    }
+    if (cookieBanner) {
+      cookieBanner.classList.remove("is-visible");
+    }
+    return payload;
+  }
+
+  function openCookiePrefsModal() {
+    if (!modalBackdrop || !modalContent) return;
+    const current = getSavedCookiePrefs() || { essential: true, analytics: false, marketing: false };
+    state.activeProjectSlug = null;
+    modalContent.innerHTML = window.HOSHI_COMPONENTS.renderCookiePreferencesModal(current);
+    modalBackdrop.hidden = false;
+    modalBackdrop.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function initCookieBanner() {
+    if (!cookieBanner) return;
+    const existing = getSavedCookiePrefs();
+    if (!existing) {
+      cookieBanner.classList.add("is-visible");
+    }
+  }
+
   document.addEventListener("click", (e) => {
+    const spaLink = e.target.closest("[data-spa-link]");
+    if (spaLink) {
+      e.preventDefault();
+      navigateTo(spaLink.getAttribute("href") || "/inicio");
+      return;
+    }
+
+    if (e.target.closest("[data-open-cookie-prefs]")) {
+      openCookiePrefsModal();
+      return;
+    }
+
+    if (e.target.closest("[data-cookie-accept-all]")) {
+      saveCookiePrefs({ analytics: true, marketing: true });
+      if (modalBackdrop && modalBackdrop.classList.contains("is-open")) closeProjectModal();
+      return;
+    }
+
+    if (e.target.closest("[data-cookie-reject]")) {
+      saveCookiePrefs({ analytics: false, marketing: false });
+      if (modalBackdrop && modalBackdrop.classList.contains("is-open")) closeProjectModal();
+      return;
+    }
+
+    if (e.target.closest("[data-cookie-save]")) {
+      const analyticsEl = document.getElementById("pref-analytics");
+      const marketingEl = document.getElementById("pref-marketing");
+      saveCookiePrefs({
+        analytics: analyticsEl ? analyticsEl.checked : false,
+        marketing: marketingEl ? marketingEl.checked : false
+      });
+      closeProjectModal();
+      return;
+    }
+
     const serviceBtn = e.target.closest("[data-select-service]");
     if (serviceBtn) {
       state.serviceId = serviceBtn.getAttribute("data-select-service");
@@ -393,6 +530,11 @@
     renderCurrentRoute(true);
   });
 
+  window.addEventListener("popstate", () => {
+    renderCurrentRoute(true);
+  });
+
   // Inicialização
   renderCurrentRoute(false);
+  initCookieBanner();
 })();
